@@ -32,6 +32,7 @@
 #include <qwt_plot_textlabel.h>
 #include <QPointF>
 #include <qwt_scale_draw.h>
+#include <qwt_text.h>
 #include <sys/stat.h>
 #include <unistd.h>
 #include <sys/types.h>
@@ -799,8 +800,6 @@ void MainForm::fillPlots() {
                 cellDataRay_[tbi].pCntlChanPlot->setValue(
                     QPointF((float) cellDataRay_[tbi].channel,
                     cellDataRay_[tbi].signal));
-        } else {
-            cellDataRay_[tbi].pBandCurve->setSamples(0, 0, 0);
         }
 
         // now the signal history plot
@@ -831,7 +830,6 @@ void MainForm::fillPlots() {
                 cellDataRay_[tbi].pSignalTimeMarker->setLabel(QwtText(""));
             }
         } else {
-            cellDataRay_[tbi].pTimeCurve->setSamples(0, 0, 0);
             cellDataRay_[tbi].pSignalTimeMarker->setLabel(QwtText(""));
         }
     }
