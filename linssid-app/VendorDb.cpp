@@ -2,6 +2,7 @@
 #include "VendorDb.h"
 #include "Custom.h"
 #include "Logger.h"
+#include <cstdint>
 #include <fstream>
 #include <vector>
 
