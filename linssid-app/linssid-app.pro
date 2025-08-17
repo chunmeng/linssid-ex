@@ -22,7 +22,27 @@ INCLUDEPATH += /usr/include/boost
 INCLUDEPATH += /usr/include/qt5
 INCLUDEPATH += /usr/include/qwt
 LIBS += -lboost_regex
-LIBS += -lqwt-qt5
+unix {
+    # First try to find libqwt-qt5
+    system(pkg-config --exists qwt-qt5) {
+        CONFIG += qwt-qt5
+        PKGCONFIG += qwt-qt5
+    } else:system(ldconfig -p | grep -q libqwt-qt5) {
+        LIBS += -lqwt-qt5
+    } else:exists(/usr/lib/libqwt-qt5.so*) {
+        LIBS += -lqwt-qt5
+    } else:exists(/usr/lib/x86_64-linux-gnu/libqwt-qt5.so*) {
+        LIBS += -lqwt-qt5
+    } else {
+        # Fall back to regular qwt
+        system(pkg-config --exists qwt) {
+            CONFIG += qwt
+            PKGCONFIG += qwt
+        } else {
+            LIBS += -lqwt
+        }
+    }
+}
 QMAKE_CXXFLAGS += -std=c++17
 #
 TARGET = linssid
